@@ -66,6 +66,12 @@ Please refer to prerequisites [here](../../../../README.md).
    uv run advanced_pack.py
    ```
 
+   Advanced — over-budget chunks with `pack` and `batch_size="auto"`:
+
+   ```bash
+   uv run advanced_pack_auto.py
+   ```
+
 ## 📚 Reference
 
 These examples are based on the [GL SDK Gitbook documentation Tutorial page](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/generation/repacker).
