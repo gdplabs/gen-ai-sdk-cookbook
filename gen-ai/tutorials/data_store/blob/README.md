@@ -57,6 +57,12 @@ Please refer to prerequisites [here](../../../README.md).
 > docker run -p 9000:9000 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
 > ```
 
+   Deleting and clearing objects:
+
+   ```bash
+   uv run blob_delete.py
+   ```
+
 ## 📚 Reference
 
 This example is based on the [GL SDK GitBook documentation — Data Store (Blob methods)](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/data-store#8-blob-methods).
