@@ -2,11 +2,11 @@
 name = "router-example"
 version = "0.0.0"
 description = "Router example"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.12,<3.14"
 readme = "README.md"
 dependencies = [
-    "gllm-pipeline[inference,llmrouter]>=0.5.32,<0.6.0",
-    "gllm-inference",
+    "gllm-pipeline[inference,llmrouter]>=0.5.43,<0.6.0",
+    "gllm-inference[typesafe]",
     "python-dotenv",
 ]
 [[tool.uv.index]]
