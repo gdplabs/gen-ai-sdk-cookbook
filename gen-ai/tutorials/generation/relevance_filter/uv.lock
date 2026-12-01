@@ -418,13 +418,13 @@ sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-core/gllm_core-0.
 
 [[package]]
 name = "gllm-generation"
-version = "0.6.37"
+version = "0.6.38"
 source = { registry = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" }
 dependencies = [
     { name = "gllm-core" },
     { name = "gllm-inference" },
 ]
-sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-generation/gllm_generation-0.6.37.tar.gz", hash = "sha256:7dc259d61cb432a15b97077eb17953e861da0af8327b04c12951c496792c7dfd" }
+sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-generation/gllm_generation-0.6.38.tar.gz", hash = "sha256:9604f366d7e986bbab11582e0ed500114aada3f94b74e94af3662f3094da8f38" }
 
 [[package]]
 name = "gllm-inference"

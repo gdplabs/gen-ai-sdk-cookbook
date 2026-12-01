@@ -109,6 +109,12 @@ Please refer to prerequisites [here](../../../README.md).
    uv run static_list.py
    ```
 
+   Chunks with attachments (set `OPENAI_API_KEY`):
+
+   ```bash
+   uv run chunks_with_attachments.py
+   ```
+
 ## 📚 Reference
 
 These examples are based on the [GL SDK Gitbook documentation Tutorial page](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/generation/response-synthesizer).

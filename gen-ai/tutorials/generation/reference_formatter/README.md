@@ -80,6 +80,12 @@ Please refer to prerequisites [here](../../../../README.md).
    uv run multimodal_chunks.py
    ```
 
+   Fallback formatters:
+
+   ```bash
+   uv run fallback_formatters.py
+   ```
+
 ## 📚 Reference
 
 These examples are based on the [GL SDK Gitbook documentation Tutorial page](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/generation/reference-formatter).
