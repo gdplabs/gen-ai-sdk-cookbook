@@ -563,7 +563,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "gllm-core", specifier = ">=0.4.37,<0.5.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
-    { name = "gllm-datastore", extras = ["chroma", "object-storage"], specifier = ">=0.5.110,<0.6.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
+    { name = "gllm-datastore", extras = ["chroma", "object-storage"], specifier = ">=0.5.111,<0.6.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
     { name = "python-dotenv", specifier = ">=1.0.0,<2.0.0" },
 ]
 
@@ -738,7 +738,7 @@ sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-core/gllm_core-0.
 
 [[package]]
 name = "gllm-datastore"
-version = "0.5.110"
+version = "0.5.111"
 source = { registry = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" }
 dependencies = [
     { name = "cryptography" },
@@ -755,7 +755,7 @@ dependencies = [
     { name = "sqlalchemy" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-datastore/gllm_datastore-0.5.110.tar.gz", hash = "sha256:12acef9880d011f4b106542202f5c5d03845923ec4c513c407579b949e6ffd5b" }
+sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-datastore/gllm_datastore-0.5.111.tar.gz", hash = "sha256:ba4824141c2c2f4f724070565743228f00d49008438e0dfa10e4a68c215756c4" }
 
 [package.optional-dependencies]
 chroma = [
