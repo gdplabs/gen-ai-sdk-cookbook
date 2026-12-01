@@ -61,6 +61,12 @@ Please refer to prerequisites [here](../../../../README.md).
 
    `dm_reranker.py` prints the highest-ranked chunk and its normalized relevance score (between 0 and 1); the score depends on the model's response.
 
+   Multimodal chunks (set `VOYAGE_API_KEY`):
+
+   ```bash
+   uv run multimodal_chunks.py
+   ```
+
 ## 📚 Reference
 
 These examples are based on the [GL SDK GitBook documentation](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/retrieval/reranker).

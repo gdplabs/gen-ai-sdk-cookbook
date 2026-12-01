@@ -2,11 +2,11 @@
 name = "reranker"
 version = "0.0.0"
 description = "Reranker usage example"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.12,<3.14"
 readme = "README.md"
 dependencies = [
-    "gllm-retrieval>=0.6.13,<0.7.0",
-    "gllm-inference[openai,typesafe]>=0.6.172,<0.7.0",
+    "gllm-retrieval>=0.6.19,<0.7.0",
+    "gllm-inference[openai,typesafe,voyage]>=0.6.195,<0.7.0",
     "python-dotenv>=1.0.0,<2.0.0",
 ]
 
