@@ -1,8 +1,8 @@
-"""Demonstrate Component IO-event log level tuning and its runtime overhead.
+"""Demonstrate Component log level tuning and its runtime overhead.
 
 This example follows the *Component lifecycle* section of the GitBook tutorial:
 it shows the default DEBUG behavior first, then switches to INFO to skip
-IO-event formatting and measures the latency impact on repeated calls.
+the start and finish events and measures the latency impact on repeated calls.
 
 References:
     https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/core/component#adjust-log-level-for-lower-overhead-runs
@@ -33,15 +33,21 @@ async def main() -> None:
     """Run the log-level example and print elapsed time for each scenario."""
     component = TextFormatter()
 
-    # Keep default DEBUG — IO events are logged.
+    logging.basicConfig()
+    # Every component follows the application level.
+    logging.getLogger().setLevel(logging.INFO)
+    component_logger = logging.getLogger("TextFormatter")
+
+    # DEBUG — start and finish events are logged.
+    component_logger.setLevel(logging.DEBUG)
     start = time.perf_counter()
     for _ in range(200):
         await component.run(text="hello", uppercase=True, repeat=2)
     debug_elapsed = time.perf_counter() - start
     print(f"DEBUG run() calls completed in {debug_elapsed:.4f}s")
 
-    # Raise to INFO — IO-event formatting is skipped.
-    component.log_level = logging.INFO
+    # INFO — start and finish events are not logged.
+    component_logger.setLevel(logging.INFO)
     start = time.perf_counter()
     for _ in range(200):
         await component.run(text="hello", uppercase=True, repeat=2)
