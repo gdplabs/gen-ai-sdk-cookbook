@@ -523,7 +523,7 @@ sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-inference/gllm_in
 
 [[package]]
 name = "gllm-pipeline"
-version = "0.5.41"
+version = "0.5.43"
 source = { registry = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" }
 dependencies = [
     { name = "aiohttp" },
@@ -535,7 +535,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-pipeline/gllm_pipeline-0.5.41.tar.gz", hash = "sha256:abd253a41769efcfcba85b9ffb8c132f41f5097471f55c585eddce0c1c7be1c2" }
+sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-pipeline/gllm_pipeline-0.5.43.tar.gz", hash = "sha256:9723cb1953afb2a7cee671970b53df45ed6b9b1c770e3661aaf001bc74174a7d" }
 
 [[package]]
 name = "google"
@@ -1836,7 +1836,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "gllm-core", specifier = ">=0.4.61,<0.5.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
-    { name = "gllm-pipeline", specifier = ">=0.5.41,<0.6.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
+    { name = "gllm-pipeline", specifier = ">=0.5.43,<0.6.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
 ]
 
 [[package]]
