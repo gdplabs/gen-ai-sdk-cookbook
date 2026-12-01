@@ -1,32 +1,43 @@
-"""Reference Formatter: fallback formatters.
+"""Reference Formatter: falling back between formatters.
 
-Reference: https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/generation/reference-formatter#fallback-formatters
+Reference: https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/generation/reference-formatter#falling-back-between-formatters
 """
 
 import asyncio
 
 from dotenv import load_dotenv
 from gllm_core.schema import Chunk
-from gllm_generation.reference_formatter import LMReferenceFormatter
+from gllm_generation.reference_formatter import (
+    DMReferenceFormatter,
+    LMReferenceFormatter,
+)
 
 
 async def main() -> None:
-    """Format references with a backup formatter ready in case the first one fails."""
+    """Use a language-model formatter when the decisions-model formatter fails."""
     load_dotenv()
     candidate_chunks = [
-        Chunk(content="Tigers live in Sumatra.", metadata={"file_name": "tiger.txt"}),
         Chunk(
-            content="Jakarta is the capital of Indonesia.",
+            content="Indonesia is a country in Southeast Asia.",
             metadata={"file_name": "indonesia.txt"},
         ),
+        Chunk(
+            content="Malaysia is a country in Southeast Asia.",
+            metadata={"file_name": "malaysia.txt"},
+        ),
     ]
+    response = "Indonesia is a country in Southeast Asia."
 
-    primary = LMReferenceFormatter.from_preset("openai/gpt-5-nano")
-    backup = LMReferenceFormatter.from_preset("openai/gpt-5-mini")
-    ref_formatter = primary.with_fallbacks([backup])
-
+    primary_formatter = DMReferenceFormatter.from_config(
+        model_id="openrouter/typesafe/jev-1.13", threshold=0.7
+    )
+    backup_formatter = LMReferenceFormatter.from_config(model_id="openai/gpt-4o-mini")
+    ref_formatter = primary_formatter.with_fallbacks(
+        [backup_formatter],
+        fallback_on_exceptions=(TimeoutError, ConnectionError),
+    )
     references = await ref_formatter.format_reference(
-        response="Tigers live in Sumatra.", chunks=candidate_chunks
+        response=response, chunks=candidate_chunks
     )
     print(references)
 
