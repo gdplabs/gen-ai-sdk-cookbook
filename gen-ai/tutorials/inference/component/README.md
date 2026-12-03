@@ -7,3 +7,15 @@ Run: uv run component.py
    ```bash
    uv run accepted_input.py
    ```
+
+   EM component (set `OPENAI_API_KEY`):
+
+   ```bash
+   uv run em_component.py
+   ```
+
+   DM component (set `TYPESAFE_API_KEY`):
+
+   ```bash
+   uv run dm_component.py
+   ```
