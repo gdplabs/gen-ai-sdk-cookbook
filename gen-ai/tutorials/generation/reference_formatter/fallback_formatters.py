@@ -11,6 +11,7 @@ from gllm_generation.reference_formatter import (
     DMReferenceFormatter,
     LMReferenceFormatter,
 )
+from gllm_inference.exceptions import APIConnectionError, APITimeoutError
 
 
 async def main() -> None:
@@ -29,12 +30,12 @@ async def main() -> None:
     response = "Indonesia is a country in Southeast Asia."
 
     primary_formatter = DMReferenceFormatter.from_config(
-        model_id="openrouter/typesafe/jev-1.13", threshold=0.7
+        model_id="openrouter/typesafe/jev-1.14", threshold=0.7
     )
-    backup_formatter = LMReferenceFormatter.from_config(model_id="openai/gpt-4o-mini")
+    backup_formatter = LMReferenceFormatter.from_config(model_id="openai/gpt-6-luna")
     ref_formatter = primary_formatter.with_fallbacks(
         [backup_formatter],
-        fallback_on_exceptions=(TimeoutError, ConnectionError),
+        fallback_on_exceptions=(APITimeoutError, APIConnectionError),
     )
     references = await ref_formatter.format_reference(
         response=response, chunks=candidate_chunks
