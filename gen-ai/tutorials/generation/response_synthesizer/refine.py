@@ -22,14 +22,14 @@ async def main() -> None:
     query = "What is the history of Python?"
     chunks = [
         Chunk(content="Python was created in 1991 by Guido van Rossum."),
-        Chunk(content="Python 2.0 was released in 2000."),
+        Chunk(content="Python 2.0 was released in 2000 with new features."),
         Chunk(
             content="Python 3.0 was released in 2008, breaking backward compatibility."
         ),
     ]
 
     # Using preset with default refine configuration
-    synthesizer = ResponseSynthesizer.refine_preset(
+    synthesizer = ResponseSynthesizer.preset.refine(
         model_id="openai/gpt-5",
         batch_size=1,  # Process one chunk at a time
         stream_drafts=False,  # Only stream the final response

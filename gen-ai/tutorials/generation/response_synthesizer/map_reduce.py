@@ -22,14 +22,14 @@ async def main() -> None:
     query = "Summarize the key features of Python"
     chunks = [
         Chunk(content="Python was created in 1991 by Guido van Rossum."),
-        Chunk(content="Python 2.0 was released in 2000."),
+        Chunk(content="Python 2.0 was released in 2000 with new features."),
         Chunk(
             content="Python 3.0 was released in 2008, breaking backward compatibility."
         ),
     ]
 
     # Using preset with default map-reduce configuration
-    synthesizer = ResponseSynthesizer.map_reduce_preset(
+    synthesizer = ResponseSynthesizer.preset.map_reduce(
         map_model_id="openai/gpt-5-nano",  # Model for the map phase
         reduce_model_id="openai/gpt-5",  # Model for the reduce phase
         batch_size=2,  # Process 2 chunks at a time in map phase
