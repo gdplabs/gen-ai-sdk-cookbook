@@ -5,7 +5,7 @@ description = "component usage example"
 requires-python = ">=3.12,<3.14"
 readme = "README.md"
 dependencies = [
-    "gllm-inference[openai]>=0.6.194,<0.7.0",
+    "gllm-inference[openai,typesafe]>=0.6.194,<0.7.0",
     "python-dotenv>=1.0.0,<2.0.0",
 ]
 
