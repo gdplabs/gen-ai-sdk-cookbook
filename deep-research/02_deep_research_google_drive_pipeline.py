@@ -23,7 +23,7 @@ Prerequisites:
     - Install required dependencies (gllm-core, gllm-generation, gllm-inference, gllm-pipeline)
 
 Authors:
-    Surya Mahadi (made.r.s.mahadi@gdplabs.id)
+    GL SDK Team
 
 References:
     [1] https://gdplabs.gitbook.io/sdk/deep-researcher
