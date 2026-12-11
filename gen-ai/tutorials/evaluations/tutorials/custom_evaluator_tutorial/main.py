@@ -25,7 +25,7 @@ async def main():
 
     # Load the JSONL dataset using DictDataset
     # Also loads from CSV: DictDataset.from_csv(...)
-    dataset = DictDataset.from_jsonl("tsel_test_data.jsonl").load()
+    dataset = DictDataset.from_jsonl("example_telco_support_data.jsonl").load()
 
     final_results = []
     alignment_scores = []

@@ -32,7 +32,7 @@ make run
 ```
 
 This will:
-1. Load test data from `tsel_test_data.jsonl`
+1. Load test data from `example_telco_support_data.jsonl`
 2. Evaluate each row using the custom evaluator
 3. Export results to `final_results_detail_case_gangguan_correctness.csv`
 4. Calculate and print the alignment score between LLM-as-a-judge and ground truth
@@ -45,7 +45,7 @@ custom_evaluator_tutorial/
 ├── custom_detail_case_gangguan_correctness_evaluator.py  # Custom Evaluator
 ├── custom_detail_case_gangguan_correctness_metric.py      # Custom Metric (DeepEvalGEvalMetric)
 ├── evaluation_steps.py                            # Evaluation prompts/steps for LLM judge
-├── tsel_test_data.jsonl                            # Test data
+├── example_telco_support_data.jsonl                # Test data
 └── final_results_detail_case_gangguan_correctness.csv   # Output (generated after running)
 ```
 
@@ -131,7 +131,7 @@ evaluator = CustomDetailCaseGangguanCorrectnessEvaluator(
 
 # Load the JSONL; each row is an LLMTestCase, and the JSON keys are extra fields
 # Also loads from CSV: DictDataset.from_csv(...)
-dataset = DictDataset.from_jsonl("tsel_test_data.jsonl").load()
+dataset = DictDataset.from_jsonl("example_telco_support_data.jsonl").load()
 
 # Evaluate each row
 for row in dataset:
