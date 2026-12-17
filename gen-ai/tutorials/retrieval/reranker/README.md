@@ -67,6 +67,20 @@ Please refer to prerequisites [here](../../../../README.md).
    uv run multimodal_chunks.py
    ```
 
+## 🏗️ Build a Reranker from a Model ID
+
+These scripts use `build_reranker`. They build the reranker without a network call and rerank only when the matching variable is set (`JINA_API_KEY`, `AWS_ACCESS_KEY_ID` with `AWS_SECRET_ACCESS_KEY`, or `TEI_URL`).
+
+```bash
+uv run build_reranker_jina.py
+uv run build_reranker_cohere_bedrock.py
+uv run build_reranker_tei.py
+uv run build_reranker_errors.py
+uv run build_reranker_catalog.py
+```
+
+`build_reranker_cohere_bedrock.py` needs `gllm-retrieval[cohere]`, and `build_reranker_catalog.py` needs `gllm-core` with the catalog.
+
 ## 📚 Reference
 
 These examples are based on the [GL SDK GitBook documentation](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/retrieval/reranker).
