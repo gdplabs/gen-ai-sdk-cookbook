@@ -16,7 +16,6 @@ chunks = [
     Chunk(id="3", content="Deep learning is a subset of machine learning"),
 ]
 
-# Building the reranker makes no network call. Only `rerank` does.
 if "JINA_API_KEY" in os.environ:
     reranked = asyncio.run(reranker.rerank(chunks, "What is machine learning?"))
     for chunk in reranked:
