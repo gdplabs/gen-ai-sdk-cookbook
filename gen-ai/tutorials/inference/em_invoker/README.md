@@ -47,6 +47,12 @@ Please refer to prerequisites [here](../../../README.md).
    uv run em_invoker.py
    ```
 
+   Token usage:
+
+   ```bash
+   uv run token_usage.py
+   ```
+
 5. **Expected Output**
 
    ```
