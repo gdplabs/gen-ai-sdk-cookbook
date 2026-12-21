@@ -1,7 +1,7 @@
 import asyncio
 
 from dotenv import load_dotenv
-from gllm_inference.realtime_session import GoogleRealtimeSession
+from gllm_multimodal.realtime_session import GoogleRealtimeSession
 
 load_dotenv()
 
