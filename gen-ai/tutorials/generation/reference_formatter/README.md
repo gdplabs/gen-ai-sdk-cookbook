@@ -80,6 +80,12 @@ Please refer to prerequisites [here](../../../../README.md).
    uv run multimodal_chunks.py
    ```
 
+   Multimodal responses:
+
+   ```bash
+   uv run multimodal_responses.py
+   ```
+
    Falling back between formatters (set `OPENROUTER_API_KEY` and `OPENAI_API_KEY`):
 
    ```bash
