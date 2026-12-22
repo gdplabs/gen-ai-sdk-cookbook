@@ -49,6 +49,9 @@ Please refer to prerequisites [here](../../../README.md).
    ```bash
    uv run encryption_key_rotating.py
    ```
+   ```bash
+   uv run is_ciphertext.py
+   ```
 
 ## 📚 Reference
 
