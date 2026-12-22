@@ -43,7 +43,7 @@ Please refer to prerequisites [here](../../../README.md).
    ```bash
    uv run 001_quickstart.py            # Tutorial: store models and components, build by name with a factory
    uv run 002_model_catalog.py         # Tutorial: models, edits, and their errors
-   uv run 003_fallback.py              # Tutorial: backup models and FallbackChain
+   uv run 003_fallback.py              # Tutorial: backup models and FallbackComponentConfig
    uv run 004_family_fallback.py       # Tutorial: a component family's own fallback
    uv run 005_edit_and_validate.py     # Tutorial: checked edits and validate()
    uv run 006_describe.py              # Tutorial: describe a component for an admin form

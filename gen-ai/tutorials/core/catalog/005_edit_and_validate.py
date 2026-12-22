@@ -6,7 +6,7 @@ References:
 
 import asyncio
 
-from gllm_core.catalog import CatalogItem, ComponentCatalog, FallbackChain, Model, ModelCatalog
+from gllm_core.catalog import ComponentCatalog, ComponentConfig, FallbackComponentConfig, Model, ModelCatalog
 from gllm_core.exceptions import CoreValueError
 from pydantic import ValidationError
 
@@ -32,45 +32,46 @@ async def main():
     catalog = ComponentCatalog(
         model_catalog,
         [
-            CatalogItem(name="summarizer", component_class=Summarizer, model="fast_lm"),
-            CatalogItem(name="keyword_summarizer", component_class=KeywordSummarizer),
-            CatalogItem(name="translator", component_class=Translator),
-            CatalogItem(name="embedder", component_class=Embedder, model="embedder"),
-            FallbackChain(name="safe_summarizer", primary="summarizer", fallbacks=["keyword_summarizer"]),
+            ComponentConfig(name="summarizer", factory=Summarizer, models={"lm": "fast_lm"}),
+            ComponentConfig(name="keyword_summarizer", factory=KeywordSummarizer),
+            ComponentConfig(name="translator", factory=Translator),
+            ComponentConfig(name="embedder", factory=Embedder, models={"em": "embedder"}),
+            FallbackComponentConfig(name="safe_summarizer", primary="summarizer", fallbacks=("keyword_summarizer",)),
         ],
     )
 
     # An edit applies to the next `get`. `update` returns the entry it replaced.
-    replaced = catalog.update(CatalogItem(name="summarizer", component_class=Summarizer, model="strong_lm"))
-    print(replaced.model, "->", catalog.get_entry("summarizer").model)
+    replaced = catalog.update(ComponentConfig(name="summarizer", factory=Summarizer, models={"lm": "strong_lm"}))
+    print(replaced.models, "->", catalog.get_entry("summarizer").models)
 
     # A failed change lists its problems, and the catalog stays as it was.
-    show("unknown model", lambda: catalog.add(CatalogItem(name="a", component_class=Summarizer, model="missing_lm")))
+    show("unknown model", lambda: catalog.add(ComponentConfig(name="a", factory=Summarizer, models={"lm": "missing_lm"})))
     show(
         "unknown argument",
-        lambda: catalog.add(CatalogItem(name="b", component_class=Summarizer, component_kwargs={"tone": "dry"})),
+        lambda: catalog.add(ComponentConfig(name="b", factory=Summarizer, kwargs={"tone": "dry"})),
     )
-    show("unknown entry", lambda: catalog.add(FallbackChain(name="c", primary="summarizer", fallbacks=["missing"])))
+    show("unknown entry", lambda: catalog.add(FallbackComponentConfig(name="c", primary="summarizer", fallbacks=("missing",))))
     show(
         "inputs differ",
-        lambda: catalog.add(FallbackChain(name="d", primary="keyword_summarizer", fallbacks=["translator"])),
+        lambda: catalog.add(FallbackComponentConfig(name="d", primary="keyword_summarizer", fallbacks=("translator",))),
     )
     show(
         "return types differ",
-        lambda: catalog.add(FallbackChain(name="e", primary="keyword_summarizer", fallbacks=["embedder"])),
+        lambda: catalog.add(FallbackComponentConfig(name="e", primary="keyword_summarizer", fallbacks=("embedder",))),
     )
     show("used by a chain", lambda: catalog.remove("summarizer"))
-    show("same name", lambda: catalog.add(CatalogItem(name="summarizer", component_class=Summarizer)))
+    show("same name", lambda: catalog.add(ComponentConfig(name="summarizer", factory=Summarizer)))
 
     # Some rules are checked as soon as the entry is created.
-    show("backup without model", lambda: CatalogItem(name="f", component_class=Summarizer, fallback_models=["fast_lm"]))
-    show("chain without fallback", lambda: FallbackChain(name="g", primary="summarizer", fallbacks=[]))
+    show("argument without model", lambda: ComponentConfig(name="f", factory=Summarizer, models={"lm": ()}))
+    show("same model twice", lambda: ComponentConfig(name="g", factory=Summarizer, models={"fallback_lms": ("fast_lm", "fast_lm")}))
+    show("chain without fallback", lambda: FallbackComponentConfig(name="h", primary="summarizer", fallbacks=()))
 
     # A chain can contain a chain, but not itself.
-    catalog.add(FallbackChain(name="outer", primary="safe_summarizer", fallbacks=["keyword_summarizer"]))
+    catalog.add(FallbackComponentConfig(name="outer", primary="safe_summarizer", fallbacks=("keyword_summarizer",)))
     show(
         "cycle",
-        lambda: catalog.update(FallbackChain(name="safe_summarizer", primary="outer", fallbacks=["summarizer"])),
+        lambda: catalog.update(FallbackComponentConfig(name="safe_summarizer", primary="outer", fallbacks=("summarizer",))),
     )
 
     # The component catalog does not watch the model catalog. Run `validate()` after changing it.

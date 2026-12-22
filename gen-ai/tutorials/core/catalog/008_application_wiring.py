@@ -8,7 +8,7 @@ import asyncio
 from functools import partial
 from typing import Any
 
-from gllm_core.catalog import CatalogEntry, CatalogItem, ComponentCatalog, ComponentRegistry, FallbackChain, Model, ModelCatalog
+from gllm_core.catalog import ComponentCatalog, ComponentCatalogEntry, ComponentConfig, ComponentRegistry, FallbackComponentConfig, Model, ModelCatalog
 from gllm_core.exceptions import CoreValueError
 from gllm_core.schema import Component
 
@@ -19,21 +19,21 @@ MODEL_ROWS = [
     {"name": "strong_lm", "model_type": "LLM", "model_id": "openai/gpt-5-mini", "credentials": "env:OPENAI_API_KEY"},
 ]
 ENTRY_ROWS = [
-    {"kind": "component", "name": "summarizer", "component_class": "Summarizer", "model": "fast_lm"},
-    {"kind": "component", "name": "keyword_summarizer", "component_class": "KeywordSummarizer"},
-    {"kind": "fallback", "name": "safe_summarizer", "primary": "summarizer", "fallbacks": ["keyword_summarizer"]},
+    {"kind": "component", "name": "summarizer", "factory": "Summarizer", "models": {"lm": "fast_lm"}},
+    {"kind": "component", "name": "keyword_summarizer", "factory": "KeywordSummarizer"},
+    {"kind": "fallback", "name": "safe_summarizer", "primary": "summarizer", "fallbacks": ("keyword_summarizer",)},
 ]
 
 
-def row_to_entry(row: dict[str, Any]) -> CatalogEntry:
+def row_to_entry(row: dict[str, Any]) -> ComponentCatalogEntry:
     """The `kind` field tells a stored item from a stored chain."""
-    return FallbackChain(**row) if row["kind"] == "fallback" else CatalogItem(**row)
+    return FallbackComponentConfig(**row) if row["kind"] == "fallback" else ComponentConfig(**row)
 
 
-def create_for_request(item: CatalogItem, model_catalog: ModelCatalog, *, picked_model: str | None) -> Component:
+def create_for_request(item: ComponentConfig, model_catalog: ModelCatalog, *, picked_model: str | None) -> Component:
     """The catalog passes no request data to a factory, so the application binds it with `partial`."""
-    if item.model is not None and picked_model is not None:
-        item = item.model_copy(update={"model": picked_model})
+    if "lm" in item.models and picked_model is not None:
+        item = item.model_copy(update={"models": {**item.models, "lm": picked_model}})
     return create_component(item, model_catalog)
 
 
@@ -49,7 +49,7 @@ async def main():
     print(await summarizer.run(text="The user picked the strong model"))
 
     # Admin edit: the catalog checks the row first. Save the row only when the change was accepted.
-    new_row = {"kind": "component", "name": "translator", "component_class": "Summarizer", "model": "missing_lm"}
+    new_row = {"kind": "component", "name": "translator", "factory": "Summarizer", "models": {"lm": "missing_lm"}}
     try:
         component_catalog.add(row_to_entry(new_row))
     except CoreValueError as error:

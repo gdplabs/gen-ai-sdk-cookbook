@@ -6,7 +6,7 @@ References:
 
 import asyncio
 
-from gllm_core.catalog import CatalogItem, ComponentCatalog, Model, ModelCatalog
+from gllm_core.catalog import ComponentCatalog, ComponentConfig, Model, ModelCatalog
 from gllm_core.exceptions import CoreValueError
 
 from wiring import KeywordSummarizer, Summarizer, create_component
@@ -22,8 +22,8 @@ async def main():
     component_catalog = ComponentCatalog(
         model_catalog,
         [
-            CatalogItem(name="summarizer", component_class=Summarizer, model="fast_lm", component_kwargs={"style": "short"}),
-            CatalogItem(name="keyword_summarizer", component_class=KeywordSummarizer),
+            ComponentConfig(name="summarizer", factory=Summarizer, models={"lm": "fast_lm"}, kwargs={"style": "short"}),
+            ComponentConfig(name="keyword_summarizer", factory=KeywordSummarizer),
         ],
     )
 

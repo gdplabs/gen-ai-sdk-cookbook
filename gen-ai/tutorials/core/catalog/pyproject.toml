@@ -5,7 +5,7 @@ description = "Model and component catalog examples"
 requires-python = ">=3.12,<3.14"
 readme = "README.md"
 dependencies = [
-    "gllm-core>=0.4.63,<0.5.0",
+    "gllm-core>=0.4.66,<0.5.0",
 ]
 
 [[tool.uv.index]]

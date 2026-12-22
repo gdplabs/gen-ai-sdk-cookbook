@@ -1,6 +1,8 @@
 """Stand-in application code for the catalog tutorial. No provider is called."""
 
-from gllm_core.catalog import CatalogItem, Model, ModelCatalog
+import os
+
+from gllm_core.catalog import ComponentConfig, Model, ModelCatalog
 from gllm_core.schema import Component, main
 
 
@@ -86,22 +88,30 @@ class Embedder(Component):
         return self.em.embed(text)
 
 
-MODEL_ARGUMENT = {"LLM": "lm", "EM": "em"}
 
+def resolve_credentials(credentials: str | dict[str, str] | None) -> str | None:
+    """Resolves an `env:NAME` reference. Any other value is used as it is. The catalog never does this for you."""
+    if isinstance(credentials, str) and credentials.startswith("env:"):
+        return os.environ.get(credentials.removeprefix("env:"))
+    return credentials if isinstance(credentials, str) else None
 
 def build_model(model: Model) -> FakeLM | FakeEM:
     """Your application decides how each model type is built. Credentials are resolved here, not in the catalog."""
+    api_key = resolve_credentials(model.credentials)
     if model.model_type == "LLM":
-        return FakeLM(model.model_id, model.credentials, **model.config)
-    return FakeEM(model.model_id, model.credentials)
+        return FakeLM(model.model_id, api_key, **model.config)
+    return FakeEM(model.model_id, api_key)
 
 
-def create_component(item: CatalogItem, model_catalog: ModelCatalog) -> Component:
-    """The factory that `ComponentCatalog.get` calls to build each item."""
-    kwargs = dict(item.component_kwargs)
-    if item.model is not None:
-        model = model_catalog.get(item.model)
-        kwargs[MODEL_ARGUMENT[model.model_type]] = build_model(model)
-        if item.fallback_models:
-            kwargs["fallback_lms"] = [build_model(model_catalog.get(name)) for name in item.fallback_models]
-    return item.component_class(**kwargs)
+def create_component(item: ComponentConfig, model_catalog: ModelCatalog) -> Component:
+    """The factory that `ComponentCatalog.get` calls to build each item.
+
+    `item.models` maps an argument name to one model name, or to a tuple of names that become a list.
+    """
+    kwargs = dict(item.kwargs)
+    for argument, names in item.models.items():
+        if isinstance(names, str):
+            kwargs[argument] = build_model(model_catalog.get(names))
+        else:
+            kwargs[argument] = [build_model(model_catalog.get(name)) for name in names]
+    return item.factory(**kwargs)

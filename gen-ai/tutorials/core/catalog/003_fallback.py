@@ -1,4 +1,4 @@
-"""Fallback: backup models for one component, and backup components in a FallbackChain.
+"""Fallback: backup models for one component, and backup components in a FallbackComponentConfig.
 
 References:
     [1] https://gdplabs.gitbook.io/sdk/gen-ai-sdk/tutorials/core/catalog#two-kinds-of-fallback
@@ -6,7 +6,7 @@ References:
 
 import asyncio
 
-from gllm_core.catalog import CatalogItem, ComponentCatalog, FallbackChain, Model, ModelCatalog
+from gllm_core.catalog import ComponentCatalog, ComponentConfig, FallbackComponentConfig, Model, ModelCatalog
 
 from wiring import KeywordSummarizer, Summarizer, create_component
 
@@ -22,16 +22,15 @@ async def main():
         model_catalog,
         [
             # A backup model for the same component: the factory passes it as `fallback_lms`.
-            CatalogItem(
+            ComponentConfig(
                 name="summarizer_with_backup_model",
-                component_class=Summarizer,
-                model="down_lm",
-                fallback_models=["backup_lm"],
+                factory=Summarizer,
+                models={"lm": "down_lm", "fallback_lms": ("backup_lm",)},
             ),
             # Backup components: try `lm_summarizer`, then `keyword_summarizer`.
-            CatalogItem(name="lm_summarizer", component_class=Summarizer, model="down_lm"),
-            CatalogItem(name="keyword_summarizer", component_class=KeywordSummarizer),
-            FallbackChain(name="safe_summarizer", primary="lm_summarizer", fallbacks=["keyword_summarizer"]),
+            ComponentConfig(name="lm_summarizer", factory=Summarizer, models={"lm": "down_lm"}),
+            ComponentConfig(name="keyword_summarizer", factory=KeywordSummarizer),
+            FallbackComponentConfig(name="safe_summarizer", primary="lm_summarizer", fallbacks=("keyword_summarizer",)),
         ],
     )
     text = "The catalog builds components by name"

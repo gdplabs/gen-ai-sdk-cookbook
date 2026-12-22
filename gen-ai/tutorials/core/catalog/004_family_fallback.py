@@ -6,7 +6,7 @@ References:
 
 import asyncio
 
-from gllm_core.catalog import CatalogItem, ComponentCatalog, FallbackChain, ModelCatalog
+from gllm_core.catalog import ComponentCatalog, ComponentConfig, FallbackComponentConfig, ModelCatalog
 from gllm_core.schema import Component, main
 
 
@@ -53,9 +53,9 @@ async def main_func():
     catalog = ComponentCatalog(
         ModelCatalog(),
         [
-            CatalogItem(name="broken", component_class=BrokenFormatter),
-            CatalogItem(name="upper", component_class=UpperFormatter),
-            FallbackChain(name="formatter", primary="broken", fallbacks=["upper"]),
+            ComponentConfig(name="broken", factory=BrokenFormatter),
+            ComponentConfig(name="upper", factory=UpperFormatter),
+            FallbackComponentConfig(name="formatter", primary="broken", fallbacks=("upper",)),
         ],
     )
     formatter = catalog.get("formatter")
