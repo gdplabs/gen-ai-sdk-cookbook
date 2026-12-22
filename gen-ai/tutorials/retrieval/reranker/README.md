@@ -79,7 +79,7 @@ uv run build_reranker_errors.py
 uv run build_reranker_catalog.py
 ```
 
-`build_reranker_cohere_bedrock.py` needs `gllm-retrieval[cohere]`, and `build_reranker_catalog.py` needs `gllm-core` with the catalog.
+`build_reranker_cohere_bedrock.py` needs the `gllm-retrieval[cohere]` extra (already in `pyproject.toml`; with pip, run `pip install "gllm-retrieval[cohere]"`), and `build_reranker_catalog.py` needs `gllm-core` with the catalog.
 
 ## 📚 Reference
 

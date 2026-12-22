@@ -1,15 +1,19 @@
 import asyncio
 import os
 
+from dotenv import load_dotenv
 from gllm_core.schema import Chunk
 from gllm_retrieval.reranker import build_reranker
 
-tei_url = os.environ.get("TEI_URL", "https://your-tei-endpoint.com/rerank")
+load_dotenv()
 
 reranker = build_reranker(
-    f"tei/{tei_url}",
-    credentials={"username": "your-username", "password": "your-password"},
-    config={"timeout": 10},
+    "tei",
+    config={
+        "url": os.environ.get("TEI_URL", "https://your-tei-endpoint.com/rerank"),
+        "credentials": {"username": "your-username", "password": "your-password"},
+        "timeout": 10,
+    },
 )
 
 chunks = [
@@ -17,7 +21,17 @@ chunks = [
     Chunk(id="2", content="Machine learning uses algorithms to learn from data"),
 ]
 
+
+async def main():
+    try:
+        reranked = await reranker.rerank(chunks, "What is machine learning?")
+        for chunk in reranked:
+            print(chunk.content)
+    finally:
+        await reranker.close()
+
+
 if "TEI_URL" in os.environ:
-    reranked = asyncio.run(reranker.rerank(chunks, "What is machine learning?"))
-    for chunk in reranked:
-        print(chunk.content)
+    asyncio.run(main())
+else:
+    print("Built a TEIReranker. Set TEI_URL in .env to rerank.")
