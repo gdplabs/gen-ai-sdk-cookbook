@@ -410,7 +410,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "gllm-core", specifier = ">=0.4.0,<0.5.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
-    { name = "gllm-generation", extras = ["openai"], specifier = ">=0.6.38,<0.7.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
+    { name = "gllm-generation", extras = ["openai"], specifier = ">=0.6.41,<0.7.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
     { name = "gllm-inference", extras = ["openai", "typesafe"], specifier = ">=0.6.115,<0.7.0", index = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" },
     { name = "python-dotenv", specifier = ">=1.0.0,<2.0.0" },
 ]
@@ -437,13 +437,13 @@ sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-core/gllm_core-0.
 
 [[package]]
 name = "gllm-generation"
-version = "0.6.38"
+version = "0.6.41"
 source = { registry = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" }
 dependencies = [
     { name = "gllm-core" },
     { name = "gllm-inference" },
 ]
-sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-generation/gllm_generation-0.6.38.tar.gz", hash = "sha256:9604f366d7e986bbab11582e0ed500114aada3f94b74e94af3662f3094da8f38" }
+sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-generation/gllm_generation-0.6.41.tar.gz", hash = "sha256:02a488eafbd22804531ddd2f9245f09fec782cb56c5c378885f79ebc1e3af443" }
 
 [package.optional-dependencies]
 openai = [
@@ -452,7 +452,7 @@ openai = [
 
 [[package]]
 name = "gllm-inference"
-version = "0.6.194"
+version = "0.6.199"
 source = { registry = "https://glsdk.gdplabs.id/gen-ai-internal/simple/" }
 dependencies = [
     { name = "aiofiles" },
@@ -477,7 +477,7 @@ dependencies = [
     { name = "sentencepiece" },
     { name = "sounddevice", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-inference/gllm_inference-0.6.194.tar.gz", hash = "sha256:a0a785a0278d677daad198f1033a9a7d2e8a85275e8486234a018bc1ac5a2562" }
+sdist = { url = "https://glsdk.gdplabs.id/gen-ai-internal/gllm-inference/gllm_inference-0.6.199.tar.gz", hash = "sha256:33a9d4e1c8b433b91cadbce434be09f340851f5428c68c2ef40180f772c6443e" }
 
 [package.optional-dependencies]
 openai = [
