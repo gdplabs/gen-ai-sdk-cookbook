@@ -1,9 +1,9 @@
 import asyncio
 
 from dotenv import load_dotenv
-from gllm_inference.realtime_session import GoogleRealtimeSession
-from gllm_inference.realtime_session.input_streamer import KeyboardInputStreamer, LinuxMicInputStreamer
-from gllm_inference.realtime_session.output_streamer import ConsoleOutputStreamer, LinuxSpeakerOutputStreamer
+from gllm_multimodal.realtime_session import GoogleRealtimeSession
+from gllm_multimodal.realtime_session.input_streamer import KeyboardInputStreamer, LinuxMicInputStreamer
+from gllm_multimodal.realtime_session.output_streamer import ConsoleOutputStreamer, LinuxSpeakerOutputStreamer
 
 load_dotenv()
 

@@ -4,10 +4,10 @@ import json
 from dotenv import load_dotenv
 from gllm_core.event import EventEmitter
 from gllm_core.schema import tool
-from gllm_inference.realtime_session import GoogleRealtimeSession
-from gllm_inference.realtime_session.input_streamer import EventInputStreamer
-from gllm_inference.realtime_session.output_streamer import EventOutputStreamer
-from gllm_inference.realtime_session.schema import RealtimeEvent, RealtimeActivityType
+from gllm_multimodal.realtime_session import GoogleRealtimeSession
+from gllm_multimodal.realtime_session.input_streamer import EventInputStreamer
+from gllm_multimodal.realtime_session.output_streamer import EventOutputStreamer
+from gllm_multimodal.realtime_session.schema import RealtimeEvent, RealtimeActivityType
 
 load_dotenv()
 
