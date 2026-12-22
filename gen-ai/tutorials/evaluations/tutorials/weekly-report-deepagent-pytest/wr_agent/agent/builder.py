@@ -18,10 +18,9 @@ def build_agent():
     """
     RUNS_DIR.mkdir(parents=True, exist_ok=True)  # the backend root must exist even before the first run
     return create_deep_agent(
-        model=Settings.from_env().model, # openrouter:deepseek/deepseek-v4.1-flash-1017
+        model=Settings.from_env().model,
         tools=[employee_weekly_report_orchestrator],
         system_prompt=SYSTEM_PROMPT,
         backend=FilesystemBackend(root_dir=WORKSPACE_DIR, virtual_mode=True),
         name="weekly_report_orchestrator",
-        # middleware=[PrivacyMiddleware(...)]
     )
