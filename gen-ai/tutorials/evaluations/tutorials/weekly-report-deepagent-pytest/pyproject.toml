@@ -1,0 +1,27 @@
+[project]
+name = "weekly-report-deepagent-pytest"
+version = "0.1.0"
+description = "WR-Agent (deepagents) with a gllm-evals pytest suite over its end state"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gllm-evals-binary>=0.1.49,<0.2.0",
+    "deepagents==0.7.39",
+    "gl-connectors-sdk==0.1.17",
+    "langchain-openrouter==0.2.9",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "tzdata>=2026.1",
+    "pytest>=8.4",
+]
+
+[tool.uv]
+package = false
+index-strategy = "unsafe-best-match"
+prerelease = "allow"
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests/evals"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
