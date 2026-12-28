@@ -37,7 +37,7 @@
           "value": {
             "@path": "/form/name"
           },
-          "checks": [
+          "@checks": [
             {
               "condition": {
                 "@call": "required",
@@ -79,7 +79,7 @@
             "@path": "/form/tags"
           },
           "placeholder": "Add a tag",
-          "catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
         },
         {
           "id": "audio",
@@ -93,7 +93,7 @@
           "targetTimeUtc": {
             "@path": "/session/expiresAt"
           },
-          "catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
         },
         {
           "id": "actions",
@@ -118,7 +118,7 @@
               }
             }
           },
-          "catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
         },
         {
           "id": "submitLabel",
@@ -135,7 +135,7 @@
               "name": "delete_item"
             }
           },
-          "catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json"
         },
         {
           "id": "deleteLabel",

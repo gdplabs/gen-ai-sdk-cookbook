@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "protocolVersion": "1.0",
   "catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
-  "instructions": "GLChat components for A2UI v1.0, used together with the A2UI basic catalog (`https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`).\n\n## Choosing the catalog per component\n\n- Button also exists in the basic catalog; this catalog's version adds the `destructive` variant. ALWAYS use this catalog's version: set `\"catalogId\": \"https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json\"` on every Button component.\n- TagInput, Timeout exist only in this catalog; set the same `\"catalogId\"` on them.\n- All other components (Text, Row, Column, TextField, ChoicePicker, AudioPlayer, ...) come from the basic catalog. A component without `catalogId` resolves to `createSurface.catalogId`, so use the basic catalog ID there.\n\n## Components\n\n- Button supports an extra `destructive` variant for dangerous or irreversible actions.\n- TagInput adds and removes string tags; bind `value` to a string array. `validationRegexp` validates each tag before it is added.\n- Timeout counts down to `targetTimeUtc` (ISO 8601 UTC string).\n- Modal opens locally when its trigger is clicked. Do NOT use a Button as the Modal trigger; it would also dispatch an action.",
+  "instructions": "GLChat components for A2UI v1.0, used together with the A2UI basic catalog (`https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json`).\n\n## Choosing the catalog per component\n\n- Button also exists in the basic catalog; this catalog's version adds the `destructive` variant. ALWAYS use this catalog's version: set `\"@catalogId\": \"https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json\"` on every Button component.\n- TagInput, Timeout exist only in this catalog; set the same `\"@catalogId\"` on them.\n- All other components (Text, Row, Column, TextField, ChoicePicker, AudioPlayer, ...) come from the basic catalog. A component without `@catalogId` resolves to `createSurface.catalogId`, so use the basic catalog ID there.\n\n## Components\n\n- Button supports an extra `destructive` variant for dangerous or irreversible actions.\n- TagInput adds and removes string tags; bind `value` to a string array. `validationRegexp` validates each tag before it is added.\n- Timeout counts down to `targetTimeUtc` (ISO 8601 UTC string).\n- Modal opens locally when its trigger is clicked. Do NOT use a Button as the Modal trigger; it would also dispatch an action.\n- Validation: initialize every path an input binds to in `createSurface.dataModel` (e.g. `\"\"`, `[]`). Use `required` only on mandatory fields; on optional fields, add only the format checks (`length` with `max`, `email`, `regex`). The renderer shows the first failing check of a field after the user has interacted with it.",
   "components": {
     "Button": {
       "type": "object",
@@ -88,8 +88,7 @@
       "required": [
         "component",
         "value"
-      ],
-      "unevaluatedProperties": false
+      ]
     },
     "Timeout": {
       "type": "object",
@@ -120,8 +119,7 @@
       "required": [
         "component",
         "targetTimeUtc"
-      ],
-      "unevaluatedProperties": false
+      ]
     }
   },
   "functions": {
@@ -167,7 +165,7 @@
             },
             "pattern": {
               "type": "string",
-              "description": "The regex pattern to match against."
+              "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected."
             }
           },
           "required": [

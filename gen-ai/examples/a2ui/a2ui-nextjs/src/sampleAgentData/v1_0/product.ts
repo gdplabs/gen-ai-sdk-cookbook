@@ -187,7 +187,7 @@ export const productSample = [
         {
           id: "wishlistBtn",
           component: "Button",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           child: "wishlistText",
           action: {
             event: {
@@ -210,7 +210,7 @@ export const productSample = [
         {
           id: "cartBtn",
           component: "Button",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           child: "cartText",
           action: {
             event: {

@@ -99,7 +99,7 @@ export const formSample = [
             "@path": "/form/email"
           },
           variant: "shortText",
-          checks: [
+          "@checks": [
             {
               condition: {
                 "@call": "email",
@@ -153,7 +153,6 @@ export const formSample = [
         {
           id: "singleSelectField",
           component: "ChoicePicker",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           label: "Account Plan",
           options: [
             {
@@ -178,7 +177,6 @@ export const formSample = [
         {
           id: "multiSelectField",
           component: "ChoicePicker",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           label: "Areas of Interest",
           options: [
             {
@@ -257,7 +255,7 @@ export const formSample = [
         {
           id: "cancelBtn",
           component: "Button",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           child: "cancelText",
           action: {
             event: {
@@ -275,7 +273,7 @@ export const formSample = [
         {
           id: "submitBtn",
           component: "Button",
-          catalogId: "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
+          "@catalogId": "https://github.com/GDP-ADMIN/glchat-sdk/blob/main/js/glchat-a2ui-react-renderer/json/v1_0/glchat_extension_catalog_definition.json",
           child: "submitText",
           action: {
             event: {
