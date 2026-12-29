@@ -28,6 +28,7 @@ Please refer to prerequisites [here](../README.md).
    ```bash
    uv run hitl_orchestration.py
    uv run datastore_saver.py
+   uv run approval_inside_component.py
    ```
 
 4. **Expected Output**
@@ -44,3 +45,4 @@ These examples are based on the [GL SDK GitBook documentation](https://gdplabs.g
 |---|---|
 | `uv run hitl_orchestration.py` | Basic HITL flow with an in-memory `MemorySaver` checkpointer. |
 | `uv run datastore_saver.py` | Durable HITL flow backed by `DataStoreSaver`, so paused threads survive a process restart. See [Running with Session Persistence](https://gdplabs.gitbook.io/sdk/gen-ai-sdk/guides/human-in-the-loop#2-running-with-session-persistence). |
+| `uv run approval_inside_component.py` | A component requests approval at runtime with LangGraph's `interrupt()`. |
