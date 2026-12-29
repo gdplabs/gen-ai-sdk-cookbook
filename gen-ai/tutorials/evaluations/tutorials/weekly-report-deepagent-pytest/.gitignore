@@ -1,0 +1,7 @@
+.deepeval/
+.venv/
+.env
+__pycache__/
+workspace/
+tests/evals/results/
+tests/evals/calibration/
