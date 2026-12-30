@@ -42,6 +42,8 @@ Please refer to prerequisites [here](../../../README.md).
    uv run tool_quickstart.py           # Quickstart: define and call Tools
    uv run tool_decorator_options.py    # @tool decorator: name, title, description
    uv run calling_a_tool.py            # Calling a Tool: direct call vs invoke()
+   uv run retrying_a_tool.py           # Retrying a Tool: RetryConfig
+   uv run using_a_tool_with_langchain.py  # Using a Tool with LangChain: to_langchain()
    ```
 
 ## 📚 Reference
