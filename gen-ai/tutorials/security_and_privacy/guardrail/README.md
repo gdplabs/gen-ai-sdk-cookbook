@@ -1,6 +1,6 @@
 ## Prerequisites
 
-Please refer to prerequisites [here](../../../README.md).
+Please refer to prerequisites [here](../../../README.md). This entry requires Python 3.12 or 3.13.
 
 ## Getting Started
 
@@ -54,6 +54,8 @@ Please refer to prerequisites [here](../../../README.md).
    uv run 010_standalone_engine.py
    # uv run 011_dm_guardrail_default.py  # requires OPENROUTER_API_KEY
    # uv run 012_dm_guardrail_custom_policies.py  # requires OPENROUTER_API_KEY
+   # uv run 013_dm_guardrail_merge_policies.py  # requires OPENROUTER_API_KEY
+   # uv run 014_dm_guardrail_context.py  # requires OPENROUTER_API_KEY
    ```
 
 ## Reference

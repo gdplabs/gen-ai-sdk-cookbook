@@ -15,7 +15,7 @@ async def main() -> None:
     """Check content against a custom policy with a higher threshold."""
     load_dotenv()
     engine = DMGuardrailEngine.from_config(
-        model_id="openrouter/typesafe/jev-1.13",
+        model_id="openrouter/typesafe/jev-1.14",
         engine_config=DMGuardrailEngineConfig(
             policy_config_path=str(Path(__file__).with_name("my_policies.yaml")),
             default_threshold=0.7,

@@ -2,11 +2,11 @@
 name = "guardrail-tutorial"
 version = "0.0.0"
 description = "gllm_guardrail tutorial examples"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.12,<3.14"
 readme = "README.md"
 dependencies = [
-    "gllm-guardrail[typesafe]>=0.0.17,<0.1.0",
-    "gllm-inference[typesafe]>=0.6.168,<0.7.0",
+    "gllm-guardrail[typesafe]>=0.0.29,<0.1.0",
+    "gllm-inference[openai,typesafe]>=0.6.168,<0.7.0",
     "python-dotenv>=1.0.0,<2.0.0",
 ]
 
